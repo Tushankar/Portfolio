@@ -93,7 +93,7 @@ const Projects = () => {
             — from first commit to live users.
           </p>
         </div>
-        <p className="text-white-500 font-mono text-sm shrink-0">
+        <p className="text-white-500 text-sm shrink-0">
           {pad(selectedProjectIndex + 1)} / {pad(projectCount)}
         </p>
       </div>
@@ -110,7 +110,7 @@ const Projects = () => {
                 : "border-black-300 bg-black-200 text-white-600 hover:text-white hover:border-black-500"
             }`}
           >
-            <span className="font-mono text-xs opacity-60">{pad(index + 1)}</span>
+            <span className="text-xs opacity-60">{pad(index + 1)}</span>
             {project.shortName}
             {project.kind === "mobile" && (
               <span
@@ -141,7 +141,7 @@ const Projects = () => {
           <div className="flex items-center gap-4 flex-wrap">
             <div
               className={`backdrop-filter backdrop-blur-3xl w-fit rounded-lg ${
-                currentProject.logoWide ? "px-5 py-4" : "p-3"
+                currentProject.logoWide ? "px-5 py-4" : ""
               }`}
               style={currentProject.logoStyle}
             >
@@ -149,7 +149,7 @@ const Projects = () => {
                 className={
                   currentProject.logoWide
                     ? "h-8 w-auto"
-                    : "w-10 h-10 object-contain shadow-sm rounded-md"
+                    : "w-12 h-12 object-contain rounded-lg"
                 }
                 src={currentProject.logo}
                 alt={`${currentProject.shortName} logo`}

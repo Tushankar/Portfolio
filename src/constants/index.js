@@ -117,7 +117,6 @@ export const myProjects = [
     logoWide: true,
     logoStyle: {
       backgroundColor: "#FFFFFF",
-      border: "0.2px solid rgba(255, 255, 255, 0.9)",
       boxShadow: "0px 0px 60px 0px rgba(255, 255, 255, 0.12)",
     },
     spotlight: "/assets/spotlight1.png",
@@ -149,8 +148,6 @@ export const myProjects = [
     accent: "#4F46E5",
     logo: "/assets/projects/karobar-sathi/logo.png",
     logoStyle: {
-      backgroundColor: "#13132B",
-      border: "0.2px solid #2B2A5C",
       boxShadow: "0px 0px 60px 0px #4F46E54D",
     },
     spotlight: "/assets/spotlight5.png",
@@ -175,8 +172,6 @@ export const myProjects = [
     texture: "/textures/project/housbe.mp4",
     logo: "/assets/projects/housbe/logo.png",
     logoStyle: {
-      backgroundColor: "#1E1012",
-      border: "0.2px solid #3B1D21",
       boxShadow: "0px 0px 60px 0px #E11D484D",
     },
     spotlight: "/assets/spotlight2.png",
@@ -206,8 +201,7 @@ export const myProjects = [
     texture: "/textures/project/alrasheed.mp4",
     logo: "/assets/projects/alrasheed/logo.png",
     logoStyle: {
-      backgroundColor: "#0F2422",
-      border: "0.2px solid #1D403C",
+      backgroundColor: "#FFFFFF",
       boxShadow: "0px 0px 60px 0px #14B8A64D",
     },
     spotlight: "/assets/spotlight3.png",
@@ -237,8 +231,7 @@ export const myProjects = [
     texture: "/textures/project/sellsync.mp4",
     logo: "/assets/projects/sellsync/logo.png",
     logoStyle: {
-      backgroundColor: "#22150E",
-      border: "0.2px solid #3F2618",
+      backgroundColor: "#FFFFFF",
       boxShadow: "0px 0px 60px 0px #F973164D",
     },
     spotlight: "/assets/spotlight4.png",
