@@ -246,10 +246,28 @@ const renderMarkdown = (text) => {
   });
 };
 
+// Model output is untrusted (prompt injection can make it emit arbitrary
+// HTML), so escape everything first and only then add our own tags.
+const HTML_ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => HTML_ESCAPES[c]);
+// Blocks javascript:, data: and other schemes in links.
+const isSafeHref = (url) => /^(https?:\/\/|mailto:)/i.test(url);
+const linkHtml = (href, label) =>
+  `<a href="${href}" target="_blank" rel="noopener noreferrer" class="chat-link">${label}</a>`;
+
 const boldify = (text) =>
-  text
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="chat-link"><strong>$1</strong></a>')
-    .replace(/(?<!href=")(https?:\/\/[^\s]+)/g, '<a href="$1" class="chat-link" target="_blank" rel="noopener noreferrer">$1</a>')
+  escapeHtml(text)
+    // [label](url) and bare URLs in one pass so a link is never re-processed
+    .replace(
+      /\[([^\]]+)\]\(([^)\s]+)\)|(https?:\/\/[^\s<]+)/g,
+      (match, label, href, bare) => {
+        if (bare) {
+          const url = bare.replace(/[.,;:!?)]+$/, "");
+          return linkHtml(url, url) + bare.slice(url.length);
+        }
+        return isSafeHref(href) ? linkHtml(href, `<strong>${label}</strong>`) : label;
+      },
+    )
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/\*(.+?)\*/g, "<em>$1</em>");
 
