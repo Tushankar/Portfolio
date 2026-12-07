@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/downt.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Safe baseline policy; restricts nothing the site loads (scripts, models, video, fonts). -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       name="google-site-verification"
       content="PlFmULHpjVqxNGN6gYU84nAXf2WDvK-brNyql0pF_CI"
