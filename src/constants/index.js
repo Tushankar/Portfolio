@@ -154,35 +154,6 @@ export const myProjects = [
     screens: karobarScreens,
   },
   {
-    shortName: "Housbe",
-    title: "Housbe — Complete Real Estate Technology Platform",
-    category: "SaaS Marketplace",
-    status: "Live",
-    desc: "Housbe is a full-featured SaaS real estate marketplace connecting buyers, sellers, agents, and lenders. It facilitates advanced property listings, AI-powered lead generation, and real-time communication within a comprehensive ecosystem.",
-    subdesc:
-      "The platform features role-based dashboards, OTP verification, and secure payment processing via Stripe and PayPal. It includes advanced property filtering, a buying leads marketplace, real-time messaging with media sharing, and automated document management with mPDF, providing a complete end-to-end solution for the real estate industry.",
-    highlights: [
-      "Role-based dashboards for every participant",
-      "Stripe & PayPal payments",
-      "Buying-leads marketplace",
-      "Real-time messaging with media sharing",
-    ],
-    tags: ["React", "Tailwind CSS", "Node.js", "Stripe", "PayPal", "mPDF"],
-    href: "https://housbe.com",
-    texture: "/textures/project/housbe.mp4",
-    logo: "/assets/projects/housbe/logo.png",
-    logoStyle: {
-      boxShadow: "0px 0px 60px 0px #E11D484D",
-    },
-    spotlight: "/assets/spotlight2.png",
-    screens: [
-      { src: "/assets/projects/housbe/0.webp", caption: "Home — Deal Room and Property Passport" },
-      { src: "/assets/projects/housbe/900.webp", caption: "Marketplace for buyers, sellers & renters" },
-      { src: "/assets/projects/housbe/2700.webp", caption: "Active opportunities with search & filters" },
-      { src: "/assets/projects/housbe/4500.webp", caption: "Promote and list properties" },
-    ],
-  },
-  {
     shortName: "Al-Rasheed Academy",
     title: "Al-Rasheed Academy — School Management System",
     category: "Full Stack Web App",

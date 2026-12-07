@@ -132,19 +132,13 @@ IMPORTANT: When someone asks about Tushankar's projects, ALWAYS provide a compre
    Key Features: POS billing with cash, UPI, card and udhaar (credit) payments; khata ledgers for customers and suppliers; FIFO-costed profit & loss and 12 reports; offline sales queue that syncs when back online; barcode scanning; invoices for 58mm/80mm thermal or A4 PDF; staff roles with fine-grained permissions; 22 business-type presets; 11 languages (English, Hindi, Bengali, Marathi, Tamil, Telugu, Gujarati, Punjabi, Kannada, Malayalam, Arabic); "Ask Sathi" AI assistant that answers questions about the shop's own data; Razorpay subscriptions and a partner referral programme.
    Tech: React Native, Expo, TypeScript, expo-router, Zustand, TanStack Query, Laravel 12, MySQL, Razorpay.
 
-3. Housbe – Complete Real Estate Technology Platform
-   Live Website: https://housbe.com
-   Description: A full-featured SaaS real estate marketplace connecting buyers, sellers, agents, and lenders. Advanced property listings, AI-powered lead generation, real-time communication.
-   Key Features: Role-based dashboards, OTP verification, Stripe & PayPal payment processing, advanced property filtering, buying leads marketplace, real-time messaging with media sharing, automated document management with mPDF.
-   Tech: React.js, TailwindCSS, Stripe, PayPal, Real-time Messaging, Node.js
-
-4. Al-Rasheed Academy – School Management System
+3. Al-Rasheed Academy – School Management System
    Live Website: https://alrasheedacademy.org
    Description: A comprehensive full-stack school management web application for Al-Rasheed Academy.
    Key Features: Public website with carousels, role-based authentication (admins, staff, parents, students), enrollment forms, student/parent surveys, calendar events, photo gallery, contact forms, job/volunteer applications, admin dashboard.
    Tech: React.js, Node.js, TailwindCSS, MongoDB
 
-5. SellSync – Smart POS System for Modern Retail
+4. SellSync – Smart POS System for Modern Retail
    Live Website: https://sellsync.com
    Description: An all-in-one cloud-powered Point-of-Sale system for billing, inventory, and customer management for retail stores.
    Key Features: Real-time inventory synchronization, advanced analytics, multi-store support, various payment methods, customizable receipt management, automated alerts.
