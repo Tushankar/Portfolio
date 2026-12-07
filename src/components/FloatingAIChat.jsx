@@ -126,19 +126,26 @@ IMPORTANT: When someone asks about Tushankar's projects, ALWAYS provide a compre
    Key Features: Stripe checkout with atomic inventory holds and idempotent webhooks, QR tickets, ticket and invoice PDFs, organizer portal with a 6-step event wizard and QR door check-in, chapters directory with join/leave, WebGL chapter globe, 37-page admin panel plus a super-admin control plane (kill switches, audit log), TOTP MFA, refresh-token rotation, background job worker and cron jobs, server-rendered SEO tags.
    Tech: React, Vite, Tailwind CSS, Node.js, Express, MongoDB (Mongoose), Stripe, nginx, PM2, GitHub Actions CI.
 
-2. Karobar Sathi – Billing, Khata & Stock App for Shops (Mobile App, in development)
+2. EU Jobs – AI Job & Talent Matching Platform
+   Live Website: https://eujobs-frontend.vercel.app
+   Built at Kyptronix LLP (2026), with Tushankar as the full stack developer.
+   Description: A job portal for the EU and the UK connecting candidates, recruiters and staffing agencies, with AI matching between candidate profiles and jobs.
+   Key Features: Separate Candidate, Recruiter, Agency and Admin workspaces; AI match scores and match explanations (OpenAI embeddings); AI CV drafts, profile summaries, job summaries and translation; recruiter candidate search, shortlists and CV requests; agency placements under the agency's own agreement; messaging, interview scheduling and document sharing; learning courses; Stripe subscription plans per role; GDPR data export and privacy settings; English, Spanish and French.
+   Tech: React 19, Vite, Redux Toolkit (RTK Query), GSAP, i18next, Node.js, Express 5, MongoDB (Mongoose), OpenAI, Stripe, nginx.
+
+3. Karobar Sathi – Billing, Khata & Stock App for Shops (Mobile App, in development)
    Status: In active development and testing ahead of a Play Store launch. Not publicly released yet.
    Description: A multi-business POS, inventory and profit-management mobile app for independent Indian retailers (kirana, hardware, paint, pharmacy, electronics, restaurants, tea stalls and more). Tushankar designed and built it end to end: the mobile app, the API and the admin console. Do not say it was built at or for Kyptronix or any other company — only that Tushankar is developing it.
    Key Features: POS billing with cash, UPI, card and udhaar (credit) payments; khata ledgers for customers and suppliers; FIFO-costed profit & loss and 12 reports; offline sales queue that syncs when back online; barcode scanning; invoices for 58mm/80mm thermal or A4 PDF; staff roles with fine-grained permissions; 22 business-type presets; 11 languages (English, Hindi, Bengali, Marathi, Tamil, Telugu, Gujarati, Punjabi, Kannada, Malayalam, Arabic); "Ask Sathi" AI assistant that answers questions about the shop's own data; Razorpay subscriptions and a partner referral programme.
    Tech: React Native, Expo, TypeScript, expo-router, Zustand, TanStack Query, Laravel 12, MySQL, Razorpay.
 
-3. Al-Rasheed Academy – School Management System
+4. Al-Rasheed Academy – School Management System
    Live Website: https://alrasheedacademy.org
    Description: A comprehensive full-stack school management web application for Al-Rasheed Academy.
    Key Features: Public website with carousels, role-based authentication (admins, staff, parents, students), enrollment forms, student/parent surveys, calendar events, photo gallery, contact forms, job/volunteer applications, admin dashboard.
    Tech: React.js, Node.js, TailwindCSS, MongoDB
 
-4. SellSync – Smart POS System for Modern Retail
+5. SellSync – Smart POS System for Modern Retail
    Live Website: https://sellsync.com
    Description: An all-in-one cloud-powered Point-of-Sale system for billing, inventory, and customer management for retail stores.
    Key Features: Real-time inventory synchronization, advanced analytics, multi-store support, various payment methods, customizable receipt management, automated alerts.

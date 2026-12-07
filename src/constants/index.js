@@ -78,6 +78,15 @@ const obsScreens = [
   { src: "/assets/projects/obs/about.webp", caption: "About One Business Season" },
 ];
 
+const eujobsScreens = [
+  { src: "/assets/projects/eujobs/home.webp", caption: "Home — job search across the EU and the UK" },
+  { src: "/assets/projects/eujobs/jobs.webp", caption: "Public job board with work-mode filters & job detail" },
+  { src: "/assets/projects/eujobs/agencies.webp", caption: "Agencies — place contract talent with your own agreement" },
+  { src: "/assets/projects/eujobs/pricing.webp", caption: "Plans for job seekers, recruiters & agencies" },
+  { src: "/assets/projects/eujobs/blog.webp", caption: "Blog with HR insights & career guides" },
+  { src: "/assets/projects/eujobs/signup.webp", caption: "Sign-up — AI-powered matching, human decisions" },
+];
+
 const karobarScreens = [
   { src: "/assets/projects/karobar-sathi/dashboard.webp", caption: "Live dashboard — today's sales, profit & quick actions" },
   { src: "/assets/projects/karobar-sathi/pos.webp", caption: "POS billing — tap, search or scan to add items" },
@@ -121,6 +130,34 @@ export const myProjects = [
     },
     spotlight: "/assets/spotlight1.png",
     screens: obsScreens,
+  },
+  {
+    shortName: "EU Jobs",
+    title: "EU Jobs — AI Job & Talent Matching Platform",
+    category: "Web Platform",
+    status: "Live",
+    role: "Full Stack Developer · Built at Kyptronix LLP · 2026",
+    desc: "A job portal for the EU and the UK that brings candidates, recruiters and staffing agencies together. Candidates build one profile and get AI-matched to roles, recruiters find and rank talent, and agencies place contract workers with their clients under their own agreements.",
+    subdesc:
+      "Built on React 19 and an Express 5 + MongoDB API with separate Candidate, Recruiter, Agency and Admin workspaces. OpenAI embeddings and models power match scores, match explanations, CV drafts and job summaries, all cached and capped per user. Stripe subscriptions run each plan, and the platform adds messaging, interviews, courses, GDPR data tools, and full English, Spanish and French support.",
+    highlights: [
+      "AI match scores with explanations",
+      "Candidate, recruiter, agency & admin workspaces",
+      "AI CV drafts, profile summaries & translation",
+      "Agency placements with AI-read agreements",
+      "Stripe plans for every role",
+      "English, Spanish & French",
+    ],
+    tags: ["React 19", "Vite", "Redux Toolkit", "Node.js", "Express 5", "MongoDB", "OpenAI", "Stripe"],
+    href: "https://eujobs-frontend.vercel.app",
+    texture: "/textures/project/eujobs.mp4",
+    logo: "/assets/projects/eujobs/logo.svg",
+    logoWide: true,
+    logoStyle: {
+      boxShadow: "0px 0px 60px 0px #447BBE4D",
+    },
+    spotlight: "/assets/spotlight2.png",
+    screens: eujobsScreens,
   },
   {
     shortName: "Karobar Sathi",
