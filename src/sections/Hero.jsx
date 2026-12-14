@@ -35,16 +35,18 @@ const Hero = () => {
     <section ref={sectionRef} className="min-h-screen w-full flex flex-col relative" id="home">
       <div
         ref={textRef}
-        className="w-full mx-auto flex flex-col sm:mt-36 mt-20 c-space gap-3 relative z-10 pointer-events-none"
+        className="w-full mx-auto flex flex-col sm:mt-28 mt-20 c-space gap-3 relative z-10 pointer-events-none"
       >
-        <img
-          src="/assets/hero-avatar.webp"
-          alt="Tushankar Saha"
-          className="mx-auto mb-2 h-16 w-auto rounded-2xl shadow-2xl shadow-black/60 ring-1 ring-white/15 sm:h-20"
-        />
-        <p className="sm:text-3xl text-xl font-medium text-white text-center font-generalsans">
-          Hi, I am Tushankar <span className="waving-hand">👋</span>
-        </p>
+        <div className="flex items-center justify-center gap-3 sm:gap-4">
+          <img
+            src="/assets/hero-avatar.webp"
+            alt="Tushankar Saha"
+            className="h-12 w-auto rounded-xl shadow-xl shadow-black/60 ring-1 ring-white/15 sm:h-14"
+          />
+          <p className="sm:text-3xl text-xl font-medium text-white font-generalsans">
+            Hi, I am Tushankar <span className="waving-hand">👋</span>
+          </p>
+        </div>
         <p className="hero_tag text-gray_gradient">
           Building Products & Brands
         </p>

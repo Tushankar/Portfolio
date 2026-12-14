@@ -6,7 +6,7 @@ import { HERO_CAMERA_Z } from './HeroCamera.jsx';
 
 // Never shrink below this share of the preferred scale; past that point the
 // children are allowed to run under the content above them instead.
-const MIN_SCALE_RATIO = 0.5;
+const MIN_SCALE_RATIO = 0.4;
 
 // Corners of every mesh's bounding box, in the group's own unscaled space.
 // Meshes marked with `userData.skipFit` are left out.
