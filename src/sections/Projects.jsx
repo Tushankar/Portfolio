@@ -17,33 +17,31 @@ const hostOf = (url) => {
   }
 };
 
-// A plain browser window playing a short screen recording of the product.
+// A browser window that fills the preview card, playing a short screen recording of the product.
 const BrowserPreview = ({ project }) => (
-  <div className="p-4 sm:p-6">
-    <div className="overflow-hidden rounded-xl border border-white/10 bg-zinc-900 shadow-2xl shadow-black/50">
-      <div className="flex items-center gap-3 border-b border-white/[0.06] bg-zinc-900 px-4 py-2.5">
-        <div className="flex gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-          <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-          <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-        </div>
-        <div className="mx-auto max-w-[70%] truncate rounded-md bg-zinc-800/80 px-3 py-1 text-center text-xs text-zinc-400">
-          {hostOf(project.href) || project.shortName}
-        </div>
-        <div className="w-10" />
+  <div className="bg-zinc-900">
+    <div className="flex items-center gap-3 border-b border-white/[0.06] px-4 py-3">
+      <div className="flex gap-2">
+        <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
+        <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
+        <span className="h-3 w-3 rounded-full bg-[#28c840]" />
       </div>
-      <video
-        key={project.texture}
-        src={project.texture}
-        poster={project.screens?.[0]?.src}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        className="block aspect-[3/2] w-full bg-black object-cover"
-      />
+      <div className="mx-auto max-w-[70%] truncate rounded-md bg-zinc-800/80 px-3 py-1 text-center text-xs text-zinc-400">
+        {hostOf(project.href) || project.shortName}
+      </div>
+      <div className="w-[3.25rem]" />
     </div>
+    <video
+      key={project.texture}
+      src={project.texture}
+      poster={project.screens?.[0]?.src}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      className="block aspect-[3/2] w-full bg-black object-cover"
+    />
   </div>
 );
 
@@ -183,7 +181,7 @@ const Projects = () => {
               <div className="mt-10">
                 <div className="mb-4 flex items-center justify-between">
                   <p className="text-sm font-medium text-zinc-200">Inside {project.shortName}</p>
-                  <p className="text-sm text-zinc-500">{project.screens.length} screens · click to enlarge</p>
+                  <p className="text-sm text-zinc-500">{project.screens.length} screens · click any to enlarge</p>
                 </div>
                 <ScreenGallery screens={project.screens} isMobile={isMobileApp} />
               </div>

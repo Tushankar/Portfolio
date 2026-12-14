@@ -6,13 +6,6 @@ import SectionHeader from "../components/SectionHeader.jsx";
 
 const EMAIL = "sahatushankar234@gmail.com";
 
-const stats = [
-  { value: "1+ yr", label: "Professional experience" },
-  { value: "3", label: "Live products" },
-  { value: "9.15", label: "B.Tech CGPA" },
-  { value: "MVP", label: "Of the month, Jan 2026" },
-];
-
 const facts = [
   { icon: MapPin, label: "Based in", value: "New Town, Kolkata, India" },
   { icon: Briefcase, label: "Working at", value: "Kyptronix LLP" },
@@ -133,16 +126,15 @@ const About = () => {
 
           {/* Quick facts */}
           <Card className="justify-between gap-8 md:col-span-1 lg:col-span-2">
-            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/[0.06] bg-white/[0.06] sm:grid-cols-4">
-              {stats.map((s) => (
-                <div key={s.label} className="bg-black-100 px-4 py-5">
-                  <p className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">{s.value}</p>
-                  <p className="mt-1 text-xs leading-snug text-zinc-500">{s.label}</p>
-                </div>
-              ))}
+            <div>
+              <p className="eyebrow">Right now</p>
+              <p className="mt-3 text-lg leading-relaxed text-zinc-300">
+                Shipping client products at Kyptronix, and building Karobar Sathi — a billing and stock app for
+                Indian shops — in my own time.
+              </p>
             </div>
 
-            <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+            <dl className="grid gap-x-8 gap-y-5 border-t border-white/[0.06] pt-7 sm:grid-cols-2">
               {facts.map(({ icon: Icon, label, value }) => (
                 <div key={label} className="flex items-start gap-3">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03]">

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X, Maximize2 } from "lucide-react";
@@ -86,9 +86,11 @@ const Lightbox = ({ screens, index, isMobile, onClose, onStep }) => {
   );
 };
 
-// Horizontal strip of project screenshots; click any one to open it full size.
+// Horizontal strip of project screenshots with arrow controls; click any one to open it full size.
 const ScreenGallery = ({ screens, isMobile = false }) => {
   const [open, setOpen] = useState(null);
+  const stripRef = useRef(null);
+  const [edges, setEdges] = useState({ start: true, end: false });
 
   const close = useCallback(() => setOpen(null), []);
   const step = useCallback(
@@ -96,42 +98,84 @@ const ScreenGallery = ({ screens, isMobile = false }) => {
     [screens.length]
   );
 
+  const updateEdges = useCallback(() => {
+    const el = stripRef.current;
+    if (!el) return;
+    setEdges({
+      start: el.scrollLeft <= 4,
+      end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4,
+    });
+  }, []);
+
+  useEffect(() => {
+    updateEdges();
+    const el = stripRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(updateEdges);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [screens, updateEdges]);
+
+  const scroll = (dir) => {
+    const el = stripRef.current;
+    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
+  };
+
+  const arrow =
+    "absolute top-[38%] z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/70 text-white backdrop-blur transition-opacity hover:bg-black sm:flex";
+
   return (
     <>
-      <div className="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory scrollbar-thin">
-        {screens.map((screen, i) => (
-          <button
-            key={screen.src}
-            onClick={() => setOpen(i)}
-            className={`group relative shrink-0 snap-start overflow-hidden rounded-xl border border-black-300 bg-black-200 text-left transition-all duration-300 hover:border-white/20 hover:-translate-y-1 ${
-              isMobile ? "w-36 sm:w-40" : "w-72 sm:w-80"
-            }`}
-          >
-            <img
-              src={screen.src}
-              alt={screen.caption}
-              loading="lazy"
-              className={`w-full object-cover object-top ${
-                isMobile ? "aspect-[9/19.5]" : "aspect-[16/10]"
-              }`}
-            />
-            {!isMobile && (
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent opacity-80 group-hover:opacity-100 transition-opacity" />
-            )}
-            <div className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 backdrop-blur flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity">
-              <Maximize2 size={14} />
-            </div>
-            <p
-              className={`text-xs sm:text-sm text-white-800 font-medium leading-snug ${
-                isMobile
-                  ? "px-2.5 py-2.5 border-t border-black-300 min-h-[4.25rem]"
-                  : "absolute bottom-0 left-0 right-0 p-3"
-              }`}
+      <div className="relative">
+        <div
+          ref={stripRef}
+          onScroll={updateEdges}
+          className="flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {screens.map((screen, i) => (
+            <button
+              key={screen.src}
+              onClick={() => setOpen(i)}
+              className={`group shrink-0 snap-start text-left ${isMobile ? "w-36 sm:w-40" : "w-72 sm:w-80"}`}
             >
-              {screen.caption}
-            </p>
+              <div className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-zinc-900 transition-colors duration-300 group-hover:border-white/25">
+                <img
+                  src={screen.src}
+                  alt={screen.caption}
+                  loading="lazy"
+                  className={`w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02] ${
+                    isMobile ? "aspect-[9/19.5]" : "aspect-[16/10]"
+                  }`}
+                />
+                <div className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
+                  <Maximize2 size={14} />
+                </div>
+              </div>
+              <p className="mt-2.5 line-clamp-2 text-sm leading-snug text-zinc-400 group-hover:text-zinc-200">
+                {screen.caption}
+              </p>
+            </button>
+          ))}
+        </div>
+
+        {/* soft fade on the edge that has more screens behind it */}
+        {!edges.start && (
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#010103] to-transparent" />
+        )}
+        {!edges.end && (
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#010103] to-transparent" />
+        )}
+
+        {!edges.start && (
+          <button className={`${arrow} -left-3`} onClick={() => scroll(-1)} aria-label="Previous screens">
+            <ChevronLeft size={18} />
           </button>
-        ))}
+        )}
+        {!edges.end && (
+          <button className={`${arrow} -right-3`} onClick={() => scroll(1)} aria-label="More screens">
+            <ChevronRight size={18} />
+          </button>
+        )}
       </div>
 
       <AnimatePresence>
