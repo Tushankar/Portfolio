@@ -66,7 +66,7 @@ const About = () => {
         <div className="mt-12 grid auto-rows-auto gap-5 md:grid-cols-2 lg:grid-cols-3">
           {/* Intro */}
           <Card>
-            <Art src="/assets/grid1.png" alt="Illustration of Tushankar" className="h-52" />
+            <Art src="/assets/about-avatar.webp" alt="Illustration of Tushankar Saha" className="h-52 [&>img]:mix-blend-lighten" />
             <CardText title="Hi, I’m Tushankar Saha">
               A Full Stack &amp; Mobile Developer with 1+ year at Kyptronix LLP, shipping production web platforms and
               cross-platform mobile apps — from database to deploy.
