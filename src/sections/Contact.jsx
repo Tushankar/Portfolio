@@ -156,7 +156,7 @@ const Contact = () => {
               <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">
                 <a href="https://github.com/Tushankar" target="_blank" rel="noopener noreferrer" className="link-quiet">GitHub</a>
                 <a href="https://www.linkedin.com/in/tushankar-saha-5674a3254" target="_blank" rel="noopener noreferrer" className="link-quiet">LinkedIn</a>
-                <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="link-quiet">Resume (PDF)</a>
+                <button type="button" onClick={() => window.open(RESUME_URL, '_blank', 'noopener,noreferrer')} className="link-quiet">Resume</button>
               </div>
             </div>
           </div>

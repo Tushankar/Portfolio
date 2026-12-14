@@ -6,13 +6,22 @@ const NavItems = ({ onClick = () => {} }) => (
   <ul className="nav-ul">
     {navLinks.map((item) => (
       <li key={item.id} className="nav-li">
-        <a
-          href={item.href}
-          className="nav-li_a"
-          onClick={onClick}
-          {...(item.external && { target: '_blank', rel: 'noopener noreferrer' })}>
-          {item.name}
-        </a>
+        {item.external ? (
+          // A button, not a .pdf link: PDF browser extensions inject icons next to .pdf links and break the row.
+          <button
+            type="button"
+            className="nav-li_a whitespace-nowrap"
+            onClick={() => {
+              onClick();
+              window.open(item.href, '_blank', 'noopener,noreferrer');
+            }}>
+            {item.name}
+          </button>
+        ) : (
+          <a href={item.href} className="nav-li_a" onClick={onClick}>
+            {item.name}
+          </a>
+        )}
       </li>
     ))}
   </ul>

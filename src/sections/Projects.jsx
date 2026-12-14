@@ -19,7 +19,7 @@ const hostOf = (url) => {
 
 // A plain browser window playing a short screen recording of the product.
 const BrowserPreview = ({ project }) => (
-  <div className="flex h-full flex-col justify-center p-4 sm:p-8">
+  <div className="p-4 sm:p-6">
     <div className="overflow-hidden rounded-xl border border-white/10 bg-zinc-900 shadow-2xl shadow-black/50">
       <div className="flex items-center gap-3 border-b border-white/[0.06] bg-zinc-900 px-4 py-2.5">
         <div className="flex gap-1.5">
@@ -107,7 +107,7 @@ const Projects = () => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
           >
-            <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:items-start">
               {/* Details */}
               <div className="card flex flex-col p-6 sm:p-8">
                 <img
@@ -169,8 +169,8 @@ const Projects = () => {
                 </div>
               </div>
 
-              {/* Preview: phones for mobile apps, a browser window for the web */}
-              <div className="card min-h-[22rem] overflow-hidden">
+              {/* Preview: stays in view while the details on the left scroll past */}
+              <div className="card overflow-hidden lg:sticky lg:top-24">
                 {isMobileApp ? (
                   <PhoneShowcase screens={project.screens} accent={project.accent} />
                 ) : (

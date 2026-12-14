@@ -1,16 +1,23 @@
 import { useEffect, useRef, useState } from "react";
 import Globe from "react-globe.gl";
-import { ArrowRight, Check, Copy } from "lucide-react";
+import { ArrowRight, Briefcase, Check, Copy, GraduationCap, Languages, MapPin } from "lucide-react";
 
 import SectionHeader from "../components/SectionHeader.jsx";
 
 const EMAIL = "sahatushankar234@gmail.com";
 
+const stats = [
+  { value: "1+ yr", label: "Professional experience" },
+  { value: "3", label: "Live products" },
+  { value: "9.15", label: "B.Tech CGPA" },
+  { value: "MVP", label: "Of the month, Jan 2026" },
+];
+
 const facts = [
-  { label: "Based in", value: "New Town, Kolkata, India" },
-  { label: "Working at", value: "Kyptronix LLP" },
-  { label: "Education", value: "B.Tech CSE, UEM Kolkata · CGPA 9.15" },
-  { label: "Languages", value: "English, Hindi, Bengali" },
+  { icon: MapPin, label: "Based in", value: "New Town, Kolkata, India" },
+  { icon: Briefcase, label: "Working at", value: "Kyptronix LLP" },
+  { icon: GraduationCap, label: "Education", value: "B.Tech CSE, UEM Kolkata" },
+  { icon: Languages, label: "Languages", value: "English, Hindi, Bengali" },
 ];
 
 // One card shape for the whole grid: artwork on top, text below, same padding everywhere.
@@ -125,12 +132,26 @@ const About = () => {
           </Card>
 
           {/* Quick facts */}
-          <Card className="justify-center md:col-span-1 lg:col-span-2">
+          <Card className="justify-between gap-8 md:col-span-1 lg:col-span-2">
+            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/[0.06] bg-white/[0.06] sm:grid-cols-4">
+              {stats.map((s) => (
+                <div key={s.label} className="bg-black-100 px-4 py-5">
+                  <p className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">{s.value}</p>
+                  <p className="mt-1 text-xs leading-snug text-zinc-500">{s.label}</p>
+                </div>
+              ))}
+            </div>
+
             <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
-              {facts.map((f) => (
-                <div key={f.label}>
-                  <dt className="eyebrow">{f.label}</dt>
-                  <dd className="mt-1.5 text-[15px] text-zinc-200">{f.value}</dd>
+              {facts.map(({ icon: Icon, label, value }) => (
+                <div key={label} className="flex items-start gap-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03]">
+                    <Icon size={16} className="text-zinc-400" />
+                  </span>
+                  <div>
+                    <dt className="eyebrow">{label}</dt>
+                    <dd className="mt-1 text-[15px] text-zinc-200">{value}</dd>
+                  </div>
                 </div>
               ))}
             </dl>
