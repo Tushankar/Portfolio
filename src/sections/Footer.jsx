@@ -2,7 +2,7 @@ import { socialLinks } from "../constants/index.js";
 
 const Footer = () => (
   <footer className="border-t border-white/[0.06]">
-    <div className="page flex flex-col gap-4 py-8 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
+    <div className="page flex flex-col gap-4 pb-28 pt-8 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
       <p>© {new Date().getFullYear()} Tushankar Saha · tushankar.online</p>
       <div className="flex gap-6">
         {socialLinks.map((s) => (

@@ -10,6 +10,9 @@ import Footer from "./sections/Footer";
 import Experience from "./sections/Experience";
 import Skills from "./sections/Skills";
 
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
+
 import FloatingAIChat from "./components/FloatingAIChat";
 
 const ScrollToHash = () => {
@@ -49,7 +52,28 @@ const Home = () => (
   </>
 );
 
+// Smooth, inertial page scrolling (skipped for people who prefer reduced motion).
+const useSmoothScroll = () => {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const lenis = new Lenis({ duration: 1.1, smoothWheel: true, anchors: true });
+    window.__lenis = lenis;
+    let raf;
+    const loop = (time) => {
+      lenis.raf(time);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => {
+      cancelAnimationFrame(raf);
+      lenis.destroy();
+      delete window.__lenis;
+    };
+  }, []);
+};
+
 const App = () => {
+  useSmoothScroll();
   return (
     <>
       <ScrollToHash />

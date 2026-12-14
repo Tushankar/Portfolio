@@ -77,7 +77,7 @@ const ProjectChapter = ({ project, index, onActive }) => {
   const isMobileApp = project.kind === "mobile";
 
   return (
-    <article ref={ref} id={slug(project)} className="scroll-mt-40 py-14 lg:min-h-[85vh] lg:py-24">
+    <article ref={ref} id={slug(project)} className="py-14 lg:py-20">
       {/* On small screens the preview sits inline above the text */}
       <motion.div
         className="mb-8 lg:hidden"
@@ -171,10 +171,25 @@ const ProjectChapter = ({ project, index, onActive }) => {
 
 const Projects = () => {
   const [active, setActive] = useState(0);
+  const [navH, setNavH] = useState(68);
   const project = myProjects[active];
 
+  // The chapter bar tucks exactly under the fixed navbar, whatever its height.
+  useEffect(() => {
+    const header = document.querySelector("header");
+    if (!header) return;
+    const measure = () => setNavH(header.getBoundingClientRect().height);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(header);
+    return () => ro.disconnect();
+  }, []);
+
   const goTo = (i) => {
-    document.getElementById(slug(myProjects[i]))?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const el = document.getElementById(slug(myProjects[i]));
+    if (!el) return;
+    if (window.__lenis) window.__lenis.scrollTo(el, { offset: -(navH + 53) + 56 });
+    else el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
@@ -185,7 +200,10 @@ const Projects = () => {
         </SectionHeader>
 
         {/* Chapter bar: follows the scroll and shows which project you're on */}
-        <div className="sticky top-[68px] z-30 -mx-5 mt-10 border-b border-white/[0.08] bg-[#010103]/90 px-5 backdrop-blur-md sm:-mx-10 sm:px-10">
+        <div
+          className="sticky z-30 -mx-5 mt-10 border-b border-white/[0.08] bg-[#010103]/95 px-5 backdrop-blur-md sm:-mx-10 sm:px-10"
+          style={{ top: navH }}
+        >
           <div className="flex items-center gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="tablist" aria-label="Projects">
             {myProjects.map((p, i) => (
               <button
@@ -223,7 +241,7 @@ const Projects = () => {
 
           {/* The preview stays put on the right and changes as each chapter takes over */}
           <div className="hidden min-w-0 lg:block">
-            <div className="sticky top-[150px] flex h-[calc(100vh-190px)] max-h-[680px] items-center">
+            <div className="sticky pt-6" style={{ top: navH + 53 }}>
               <div className="relative w-full">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.div
