@@ -107,8 +107,8 @@ const Employment = () => {
               products for international clients. I joined as an intern in
               June 2025 and moved to a full-time Full Stack Developer role in
               September 2025, where I build scalable production applications
-              with React, Next.js, React Native and Node.js — including the OBS
-              global events and ticketing platform.
+              with React, Next.js, React Native and Node.js — including the EU Jobs
+              AI job-matching platform.
             </p>
           </div>
         </div>

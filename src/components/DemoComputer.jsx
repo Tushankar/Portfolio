@@ -12,7 +12,7 @@ const DemoComputer = (props) => {
   const { nodes, materials, animations } = useGLTF('/models/computer.glb');
   const { actions } = useAnimations(animations, group);
 
-  const txt = useVideoTexture(props.texture ? props.texture : '/textures/project/obs.mp4');
+  const txt = useVideoTexture(props.texture ? props.texture : '/textures/project/eujobs.mp4');
 
   useEffect(() => {
     if (txt) {

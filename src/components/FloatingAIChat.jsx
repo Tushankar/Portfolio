@@ -88,7 +88,7 @@ Skills: MERN Stack, Java, Full Stack Development
 
 --- WORK EXPERIENCE TIMELINE ---
 1. Full Stack Developer at Kyptronix LLP (Full-Time) – September 2025 to Present
-   Building production web platforms and React Native apps for international clients, e.g. the OBS Events platform. Next.js, React, React Native, Node.js, Express, MongoDB, REST APIs.
+   Building production web platforms and React Native apps for international clients, e.g. the EU Jobs AI hiring platform. Next.js, React, React Native, Node.js, Express, MongoDB, REST APIs.
 
 2. Development Intern at Kyptronix LLP – June 2025 to August 2025
    Hands-on software development on live projects, Agile workflow, MERN Stack, Java. Converted to full-time.
@@ -119,19 +119,19 @@ Tools & Platforms: GitHub, GitHub Actions, Firebase, Stripe, Razorpay, PayPal, n
 --- PROJECTS (Live Production Projects) ---
 IMPORTANT: When someone asks about Tushankar's projects, ALWAYS provide a comprehensive list including BOTH "Live Production Projects" and "Frontend Showcase Projects". Always include clickable links using markdown format: [Project Name](https://link.com) for live sites and [Project Name](/projectX) for showcase routes.
 
-1. OBS Events – One Business Season Platform
-   Live Website: https://onebseason.com/
-   Built at Kyptronix LLP (2026), with Tushankar as the full stack developer.
-   Description: The production platform for One Business Season, a Dubai-based, chapter-based global business network running a 100-day season of summits across 28 countries (15 Oct 2026 – 22 Jan 2027). Event discovery and ticketing combined with chapters, speakers, sponsors, a newsroom and the 100 Days Program calendar.
-   Key Features: Stripe checkout with atomic inventory holds and idempotent webhooks, QR tickets, ticket and invoice PDFs, organizer portal with a 6-step event wizard and QR door check-in, chapters directory with join/leave, WebGL chapter globe, 37-page admin panel plus a super-admin control plane (kill switches, audit log), TOTP MFA, refresh-token rotation, background job worker and cron jobs, server-rendered SEO tags.
-   Tech: React, Vite, Tailwind CSS, Node.js, Express, MongoDB (Mongoose), Stripe, nginx, PM2, GitHub Actions CI.
-
-2. EU Jobs – AI Job & Talent Matching Platform
+1. EU Jobs – AI Job & Talent Matching Platform
    Live Website: https://eujobs-frontend.vercel.app
    Built at Kyptronix LLP (2026), with Tushankar as the full stack developer.
    Description: A job portal for the EU and the UK connecting candidates, recruiters and staffing agencies, with AI matching between candidate profiles and jobs.
    Key Features: Separate Candidate, Recruiter, Agency and Admin workspaces; AI match scores and match explanations (OpenAI embeddings); AI CV drafts, profile summaries, job summaries and translation; recruiter candidate search, shortlists and CV requests; agency placements under the agency's own agreement; messaging, interview scheduling and document sharing; learning courses; Stripe subscription plans per role; GDPR data export and privacy settings; English, Spanish and French.
    Tech: React 19, Vite, Redux Toolkit (RTK Query), GSAP, i18next, Node.js, Express 5, MongoDB (Mongoose), OpenAI, Stripe, nginx.
+
+2. Paisa – AI Personal Expense Tracker (Mobile App + Web PWA)
+   Live App: https://app.tushankar.online
+   Designed and built end to end by Tushankar (2026): the React Native app, the web PWA and the API.
+   Description: An India-first personal finance app that shows where every rupee goes — log an expense in two taps, set budgets and recurring bills, and see spending by category, day and account on Android, iPhone or the web.
+   Key Features: Accounts, transfers, budgets with alerts, recurring transactions, calendar view and insights; JWT auth with rotating refresh tokens; a Groq-powered AI assistant whose every figure is computed by MongoDB aggregations first (replies with numbers the server didn't produce are rejected); natural-text entry ("Petrol 1200"), receipt scanning and merchant memory; CSV export; 373 automated checks including a cross-account data-isolation audit.
+   Tech: React Native, Expo, TypeScript, Zustand, TanStack Query, Node.js, Express 5, MongoDB (Mongoose), Groq, Cloudinary, Hostinger VPS.
 
 3. Karobar Sathi – Billing, Khata & Stock App for Shops (Mobile App, in development)
    Status: In active development and testing ahead of a Play Store launch. Not publicly released yet.
@@ -144,12 +144,6 @@ IMPORTANT: When someone asks about Tushankar's projects, ALWAYS provide a compre
    Description: A comprehensive full-stack school management web application for Al-Rasheed Academy.
    Key Features: Public website with carousels, role-based authentication (admins, staff, parents, students), enrollment forms, student/parent surveys, calendar events, photo gallery, contact forms, job/volunteer applications, admin dashboard.
    Tech: React.js, Node.js, TailwindCSS, MongoDB
-
-5. SellSync – Smart POS System for Modern Retail
-   Live Website: https://sellsync.com
-   Description: An all-in-one cloud-powered Point-of-Sale system for billing, inventory, and customer management for retail stores.
-   Key Features: Real-time inventory synchronization, advanced analytics, multi-store support, various payment methods, customizable receipt management, automated alerts.
-   Tech: React, Tailwind CSS, Cloud Integration, Analytics
 
 --- FRONTEND SHOWCASE PROJECTS (Dashboard / UI Clones) ---
 These are beautifully crafted frontend UI projects showcased in the portfolio dashboard section. Whenever you mention any of these, ALWAYS provide a clickable link using markdown format: [Project Name](/projectX).

@@ -67,17 +67,6 @@ export const clientReviews = [
   },
 ];
 
-const obsScreens = [
-  { src: "/assets/projects/obs/home.webp", caption: "Home — season hero, event categories & chapter network" },
-  { src: "/assets/projects/obs/globe.webp", caption: "Interactive WebGL globe of 187 chapters in 108 countries" },
-  { src: "/assets/projects/obs/calendar.webp", caption: "Season calendar — 100 days across 28 countries" },
-  { src: "/assets/projects/obs/program.webp", caption: "100 Days Program — day-by-day schedule with country filters" },
-  { src: "/assets/projects/obs/chapters.webp", caption: "Chapters directory with flagship & tiered markets" },
-  { src: "/assets/projects/obs/flagship.webp", caption: "Ten flagship events of the season" },
-  { src: "/assets/projects/obs/speakers.webp", caption: "Speakers directory with topic filters" },
-  { src: "/assets/projects/obs/about.webp", caption: "About One Business Season" },
-];
-
 const eujobsScreens = [
   { src: "/assets/projects/eujobs/home.webp", caption: "Home — job search across the EU and the UK" },
   { src: "/assets/projects/eujobs/jobs.webp", caption: "Public job board with work-mode filters & job detail" },
@@ -85,6 +74,14 @@ const eujobsScreens = [
   { src: "/assets/projects/eujobs/pricing.webp", caption: "Plans for job seekers, recruiters & agencies" },
   { src: "/assets/projects/eujobs/blog.webp", caption: "Blog with HR insights & career guides" },
   { src: "/assets/projects/eujobs/signup.webp", caption: "Sign-up — AI-powered matching, human decisions" },
+];
+
+const paisaScreens = [
+  { src: "/assets/projects/paisa/cover.webp", caption: "Paisa — log a spend in two taps, on Android, iPhone & web" },
+  { src: "/assets/projects/paisa/add.webp", caption: "Add an expense, income or transfer with category & payment method" },
+  { src: "/assets/projects/paisa/spent.webp", caption: "Home — balance, savings and this month's budget at a glance" },
+  { src: "/assets/projects/paisa/insights.webp", caption: "Insights — spending by category with daily trends" },
+  { src: "/assets/projects/paisa/budgets.webp", caption: "Budgets, money owed, recurring bills & more" },
 ];
 
 const karobarScreens = [
@@ -102,35 +99,6 @@ const karobarScreens = [
 ];
 
 export const myProjects = [
-  {
-    shortName: "OBS",
-    title: "OBS Events — One Business Season Platform",
-    category: "Web Platform",
-    status: "Live",
-    role: "Full Stack Developer · Built at Kyptronix LLP · 2026",
-    desc: "The production platform for One Business Season — a Dubai-based, chapter-based global business network running a 100-day season of summits across 28 countries. It brings event discovery and ticketing together with chapters, speakers, sponsors, a newsroom and the 100 Days Program calendar.",
-    subdesc:
-      "Built as a MERN monorepo with Stripe checkout (atomic inventory holds, idempotent webhooks), QR tickets and PDF invoices, an organizer portal with a 6-step event wizard and door check-in scanner, plus admin and super-admin control planes with TOTP MFA, audit logs and kill switches. Deployed on a VPS behind nginx with PM2 cluster mode, a background job worker and CI with bundle-size budgets.",
-    highlights: [
-      "Stripe checkout with QR tickets & PDF invoices",
-      "Organizer portal with QR door check-in",
-      "37-page admin + super-admin control plane",
-      "TOTP MFA, refresh-token rotation & audit logs",
-      "WebGL chapter globe & 100 Days calendar",
-      "380+ API endpoints across 48 data models",
-    ],
-    tags: ["React", "Vite", "Tailwind CSS", "Node.js", "Express", "MongoDB", "Stripe", "nginx · PM2"],
-    href: "https://onebseason.com/",
-    texture: "/textures/project/obs.mp4",
-    logo: "/assets/projects/obs/logo.svg",
-    logoWide: true,
-    logoStyle: {
-      backgroundColor: "#FFFFFF",
-      boxShadow: "0px 0px 60px 0px rgba(255, 255, 255, 0.12)",
-    },
-    spotlight: "/assets/spotlight1.png",
-    screens: obsScreens,
-  },
   {
     shortName: "EU Jobs",
     title: "EU Jobs — AI Job & Talent Matching Platform",
@@ -158,6 +126,33 @@ export const myProjects = [
     },
     spotlight: "/assets/spotlight2.png",
     screens: eujobsScreens,
+  },
+  {
+    shortName: "Paisa",
+    title: "Paisa — AI Personal Expense Tracker",
+    category: "Mobile App + Web PWA",
+    status: "Live",
+    role: "Designed & built end to end — mobile app, web PWA and API · 2026",
+    desc: "An India-first personal finance app that shows where every rupee goes. Log an expense in two taps, set budgets and recurring bills, and see spending by category, day and account — on Android, iPhone or the web.",
+    subdesc:
+      "Built with Expo and React Native (also shipped to the web as a PWA) on a Node.js, Express 5 and MongoDB API with JWT auth and rotating refresh tokens. A Groq-powered assistant answers questions about your own money, but every figure it states is computed by MongoDB aggregations first — replies with numbers the server didn't produce are rejected. Natural-text entry (“Petrol 1200”), receipt scanning and merchant memory keep logging fast, and 373 automated checks cover the stack.",
+    highlights: [
+      "Two-tap expense, income & transfer entry",
+      "Budgets, recurring rules & spending alerts",
+      "Insights by category, day & account",
+      "AI assistant grounded on server-side numbers",
+      "Natural-text entry & receipt scanning",
+      "373 automated checks incl. data-isolation audit",
+    ],
+    tags: ["React Native", "Expo", "TypeScript", "Zustand", "TanStack Query", "Node.js", "Express 5", "MongoDB", "Groq"],
+    href: "https://app.tushankar.online",
+    texture: "/textures/project/paisa.mp4",
+    logo: "/assets/projects/paisa/logo.png",
+    logoStyle: {
+      boxShadow: "0px 0px 60px 0px #2FB98A4D",
+    },
+    spotlight: "/assets/spotlight4.png",
+    screens: paisaScreens,
   },
   {
     shortName: "Karobar Sathi",
@@ -218,36 +213,6 @@ export const myProjects = [
       { src: "/assets/projects/alrasheed/900.webp", caption: "About the academy & parent reviews" },
       { src: "/assets/projects/alrasheed/2700.webp", caption: "Core values, features & programs" },
       { src: "/assets/projects/alrasheed/3600.webp", caption: "Academics, admissions & news" },
-    ],
-  },
-  {
-    shortName: "SellSync",
-    title: "SellSync — Smart POS System for Modern Retail",
-    category: "Product Website",
-    status: "Live",
-    desc: "SellSync is an all-in-one cloud-powered Point-of-Sale system designed to streamline billing, inventory, and customer management for retail stores. It combines powerful software with high-performance hardware integration.",
-    subdesc:
-      "Built for speed and accuracy, SellSync offers real-time inventory synchronization, advanced analytics, and multi-store support. It supports various payment methods, customizable receipt management, and automated alerts, ensuring seamless retail operations for businesses of all sizes.",
-    highlights: [
-      "Real-time inventory sync",
-      "Multi-store support & analytics",
-      "Hardware catalogue & demo booking",
-      "Multiple payment methods",
-    ],
-    tags: ["React", "Tailwind CSS", "Cloud Integration", "Analytics"],
-    href: "https://sellsync.com",
-    texture: "/textures/project/sellsync.mp4",
-    logo: "/assets/projects/sellsync/logo.png",
-    logoStyle: {
-      backgroundColor: "#FFFFFF",
-      boxShadow: "0px 0px 60px 0px #F973164D",
-    },
-    spotlight: "/assets/spotlight4.png",
-    screens: [
-      { src: "/assets/projects/sellsync/0.webp", caption: "Product homepage" },
-      { src: "/assets/projects/sellsync/900.webp", caption: "About SellSync" },
-      { src: "/assets/projects/sellsync/2700.webp", caption: "Integrated POS hardware" },
-      { src: "/assets/projects/sellsync/4500.webp", caption: "Feature overview" },
     ],
   },
 ];
@@ -315,7 +280,7 @@ export const workExperiences = [
     pos: "Full Stack Developer",
     duration: "Sep 2025 - Present",
     title:
-      "Building production web platforms and cross-platform mobile apps for international clients. I own features end to end — React / Next.js frontends, React Native apps, Node.js + Express APIs, MongoDB schemas, payments and deployment — on client products such as the OBS events platform.",
+      "Building production web platforms and cross-platform mobile apps for international clients. I own features end to end — React / Next.js frontends, React Native apps, Node.js + Express APIs, MongoDB schemas, payments and deployment — on client products such as the EU Jobs AI hiring platform.",
     icon: "/assets/kyptronix.svg",
     animation: "victory",
   },
