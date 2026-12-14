@@ -65,7 +65,7 @@ const About = () => {
               />
             </div>
             <div>
-              <p className="grid-headtext">I’m very flexible with time zone communications & locations</p>
+              <p className="grid-headtext">Flexible with time zones & locations</p>
               <p className="grid-subtext">I&apos;m based in Newtown, Kolkata and open to remote work worldwide.</p>
               
 <a href="#contact">
@@ -85,7 +85,7 @@ const About = () => {
             <div>
               <p className="grid-headtext">My Passion for Coding</p>
               <p className="grid-subtext">
-                I love solving real problems through code — whether that&apos;s ticketing for a global summit season or a
+                I love solving real problems through code — whether that&apos;s AI job matching across Europe, an expense tracker that shows where every rupee goes, or a
                 billing app that keeps a shopkeeper selling even when the internet drops. Programming isn&apos;t just my profession,
                 it&apos;s my passion, and I&apos;m always exploring new technologies to sharpen my craft.
               </p>

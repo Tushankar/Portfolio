@@ -198,7 +198,7 @@ LinkedIn: https://www.linkedin.com/in/tushankar-saha-5674a3254
 Instagram: https://www.instagram.com/_tush4nkar/
 Coding Ninjas / Naukri Code360: https://www.naukri.com/code360/profile/tushankar
 GeeksForGeeks: https://www.geeksforgeeks.org/user/sahatusha256n/
-Resume: https://drive.google.com/file/d/1PWTMa1JCwXRUkiDHHljuJ6q_vXeUjRKK/view?usp=sharing
+Resume: https://tushankar.online/Tushankar_Saha_Resume.pdf
 Email: sahatushankar234@gmail.com
 
 When someone asks for Tushankar's social links, GitHub, LinkedIn, Instagram, or resume, always provide the exact URLs listed above.

@@ -139,17 +139,25 @@ const Projects = () => {
           </div>
 
           <div className="flex items-center gap-4 flex-wrap">
+            {/* Wordmarks sit on a clean white card; app icons show as icons */}
             <div
-              className={`backdrop-filter backdrop-blur-3xl w-fit rounded-lg ${
-                currentProject.logoWide ? "px-5 py-4" : ""
+              className={`flex items-center justify-center h-14 rounded-xl overflow-hidden ring-1 ring-white/15 ${
+                currentProject.logoWide ? "px-5 bg-white" : "w-14"
               }`}
-              style={currentProject.logoStyle}
+              style={{
+                backgroundColor: currentProject.logoWide
+                  ? undefined
+                  : currentProject.logoStyle?.backgroundColor,
+                boxShadow: currentProject.logoStyle?.boxShadow,
+              }}
             >
               <img
                 className={
                   currentProject.logoWide
-                    ? "h-8 w-auto"
-                    : "w-12 h-12 object-contain rounded-lg"
+                    ? "h-7 w-auto max-w-[9rem] object-contain"
+                    : currentProject.logoStyle?.backgroundColor
+                    ? "h-full w-full object-contain p-1.5"
+                    : "h-full w-full object-cover"
                 }
                 src={currentProject.logo}
                 alt={`${currentProject.shortName} logo`}

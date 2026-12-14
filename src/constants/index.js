@@ -27,7 +27,7 @@ export const navLinks = [
   {
     id: 6,
     name: "Resume",
-    href: "https://drive.google.com/file/d/1PWTMa1JCwXRUkiDHHljuJ6q_vXeUjRKK/view?usp=sharing",
+    href: "/Tushankar_Saha_Resume.pdf",
     external: true, // optional: flag for handling target=_blank
   },
 ];

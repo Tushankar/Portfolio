@@ -70,8 +70,9 @@ const Employment = () => {
                   "TypeScript",
                   "Node.js",
                   "Express",
-                  "AI Automation",
-                  "Chatbot Dev",
+                  "MongoDB",
+                  "Stripe",
+                  "OpenAI",
                 ].map((tech) => (
                   <span
                     key={tech}
@@ -159,8 +160,7 @@ const Employment = () => {
                       </svg>
                     </span>
                     <span>
-                      Architecting and building production-ready web and mobile
-                      applications with Next.js, React Native, and TypeScript.
+                      Build React / Next.js frontends and React Native apps for client products, from design hand-off to release.
                     </span>
                   </li>
                   <li className="flex gap-2 items-start">
@@ -180,8 +180,7 @@ const Employment = () => {
                       </svg>
                     </span>
                     <span>
-                      Developing performant cross-platform mobile experiences
-                      and server-side rendered web apps.
+                      Design REST APIs with Node.js and Express, and model the data in MongoDB.
                     </span>
                   </li>
                   <li className="flex gap-2 items-start">
@@ -201,8 +200,7 @@ const Employment = () => {
                       </svg>
                     </span>
                     <span>
-                      Implementing AI-powered automation workflows and
-                      intelligent chatbot solutions for business optimization.
+                      Integrate payments and third-party services — Stripe checkout, webhooks and subscriptions.
                     </span>
                   </li>
                   <li className="flex gap-2 items-start">
@@ -222,8 +220,7 @@ const Employment = () => {
                       </svg>
                     </span>
                     <span>
-                      Designing intelligent system architectures and
-                      high-performance REST and GraphQL APIs.
+                      Add AI features with the OpenAI API — candidate matching, summaries and drafts — with caching and usage caps.
                     </span>
                   </li>
                   <li className="flex gap-2 items-start">
@@ -243,8 +240,7 @@ const Employment = () => {
                       </svg>
                     </span>
                     <span>
-                      Optimizing application performance, SEO, and developer
-                      experience (DX) through AI-integrated tooling.
+                      Implement auth and access control: JWT sessions, role-based dashboards, TOTP MFA and audit logs.
                     </span>
                   </li>
                   <li className="flex gap-2 items-start">
@@ -264,8 +260,7 @@ const Employment = () => {
                       </svg>
                     </span>
                     <span>
-                      Leading CI/CD implementations and ensuring cloud
-                      scalability and security benchmarks.
+                      Deploy and run services on Linux VPS with nginx and PM2, with CI checks on every push.
                     </span>
                   </li>
                 </ul>
@@ -303,7 +298,7 @@ const Employment = () => {
                       Web Applications
                     </p>
                     <p className="text-white-600 text-xs">
-                      Full-stack development with modern frameworks
+                      React / Next.js frontends with Node.js APIs
                     </p>
                   </div>
                   <div>
@@ -311,15 +306,15 @@ const Employment = () => {
                       Mobile Apps
                     </p>
                     <p className="text-white-600 text-xs">
-                      Cross-platform iOS & Android development
+                      React Native & Expo apps for iOS and Android
                     </p>
                   </div>
                   <div>
                     <p className="text-white-800 font-medium text-sm mb-1">
-                      Product Development
+                      Payments & AI
                     </p>
                     <p className="text-white-600 text-xs">
-                      End-to-end product building & shipping
+                      Stripe, Razorpay and OpenAI integrations
                     </p>
                   </div>
                   <div>
@@ -327,7 +322,7 @@ const Employment = () => {
                       Cloud & DevOps
                     </p>
                     <p className="text-white-600 text-xs">
-                      Firebase, AWS integration & deployment
+                      Linux VPS, nginx, PM2, Vercel & AWS
                     </p>
                   </div>
                 </div>
