@@ -2,6 +2,11 @@ import emailjs from '@emailjs/browser';
 import { useRef, useState } from 'react';
 import useAlert from '../hooks/useAlert.js';
 import Alert from '../components/Alert.jsx';
+import SectionHeader from '../components/SectionHeader.jsx';
+import { RESUME_URL } from '../constants/index.js';
+import { Check, Copy, Send } from 'lucide-react';
+
+const EMAIL = 'sahatushankar234@gmail.com';
 
 const MAX = { name: 100, email: 254, message: 5000 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -31,6 +36,7 @@ const Contact = () => {
   const { alert, showAlert, hideAlert } = useAlert();
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [copied, setCopied] = useState(false);
 
   const handleChange = ({ target: { name, value } }) => {
     setForm({ ...form, [name]: value });
@@ -86,7 +92,7 @@ const Contact = () => {
           setLoading(false);
           showAlert({
             show: true,
-            text: 'Thank you for your message 😃',
+            text: 'Thanks — your message is on its way. I’ll reply soon.',
             type: 'success',
           });
 
@@ -100,30 +106,66 @@ const Contact = () => {
           console.error(error);
           showAlert({
             show: true,
-            text: "I didn't receive your message 😢",
+            text: "Something went wrong sending your message. Please email me directly.",
             type: 'danger',
           });
         }
       );
   };
 
+  const handleCopy = () => {
+    navigator.clipboard?.writeText(EMAIL).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  };
+
   return (
-    <section className="c-space my-20" id="contact">
+    <section id="contact" className="section">
       {alert.show && <Alert {...alert} />}
 
-      <div className="relative min-h-screen flex items-center justify-center flex-col">
-        <img src="/assets/terminal.png" alt="terminal-bg" className="absolute inset-0 min-h-screen" />
+      <div className="page grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <SectionHeader eyebrow="Contact" title="Let's build something">
+            Have a role, a product or an idea you want to ship? Send a message — I usually reply within a day.
+          </SectionHeader>
 
-        <div className="contact-container">
-          <h3 className="head-text">Let's talk</h3>
-          <p className="text-lg text-white-600 mt-3">
-            Whether you’re looking to build a new website, improve your existing platform, or bring a unique project to
-            life, I’m here to help.
-          </p>
+          <div className="mt-10 space-y-6">
+            <div>
+              <p className="eyebrow">Email</p>
+              <div className="mt-2 flex items-center gap-3">
+                <a href={`mailto:${EMAIL}`} className="text-lg font-medium text-white hover:underline underline-offset-4">
+                  {EMAIL}
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="rounded-md p-1.5 text-zinc-500 transition-colors hover:bg-white/[0.05] hover:text-white"
+                  aria-label="Copy email address"
+                >
+                  {copied ? <Check size={16} /> : <Copy size={16} />}
+                </button>
+              </div>
+            </div>
+            <div>
+              <p className="eyebrow">Location</p>
+              <p className="mt-2 text-zinc-300">New Town, Kolkata, India · IST (UTC+5:30)</p>
+            </div>
+            <div>
+              <p className="eyebrow">Elsewhere</p>
+              <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                <a href="https://github.com/Tushankar" target="_blank" rel="noopener noreferrer" className="link-quiet">GitHub</a>
+                <a href="https://www.linkedin.com/in/tushankar-saha-5674a3254" target="_blank" rel="noopener noreferrer" className="link-quiet">LinkedIn</a>
+                <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="link-quiet">Resume (PDF)</a>
+              </div>
+            </div>
+          </div>
+        </div>
 
-          <form ref={formRef} onSubmit={handleSubmit} className="mt-12 flex flex-col space-y-7">
-            <label className="space-y-3">
-              <span className="field-label">Full Name</span>
+        <form ref={formRef} onSubmit={handleSubmit} className="card space-y-5 p-6 sm:p-8 lg:col-span-7">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <label className="block">
+              <span className="form-label">Name</span>
               <input
                 type="text"
                 name="name"
@@ -132,23 +174,13 @@ const Contact = () => {
                 required
                 maxLength={MAX.name}
                 autoComplete="name"
-                className="field-input"
-                placeholder="ex., John Doe"
+                className="form-input"
+                placeholder="Your name"
               />
             </label>
 
-            {/* Honeypot: hidden from people and screen readers, filled by bots */}
-            <input
-              type="text"
-              name="company"
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden="true"
-              style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
-            />
-
-            <label className="space-y-3">
-              <span className="field-label">Email address</span>
+            <label className="block">
+              <span className="form-label">Email</span>
               <input
                 type="email"
                 name="email"
@@ -157,31 +189,41 @@ const Contact = () => {
                 required
                 maxLength={MAX.email}
                 autoComplete="email"
-                className="field-input"
-                placeholder="ex., johndoe@gmail.com"
+                className="form-input"
+                placeholder="you@company.com"
               />
             </label>
+          </div>
 
-            <label className="space-y-3">
-              <span className="field-label">Your message</span>
-              <textarea
-                name="message"
-                value={form.message}
-                onChange={handleChange}
-                required
-                maxLength={MAX.message}
-                rows={5}
-                className="field-input"
-                placeholder="Share your thoughts or inquiries..."
-              />
-            </label>
+          {/* Honeypot: hidden from people and screen readers, filled by bots */}
+          <input
+            type="text"
+            name="company"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
+          />
 
-            <button className="field-btn" type="submit" disabled={loading}>
-              {loading ? 'Sending...' : 'Send Message'}
-              <img src="/assets/arrow-up.png" alt="arrow-up" className="field-btn_arrow" />
-            </button>
-          </form>
-        </div>
+          <label className="block">
+            <span className="form-label">Message</span>
+            <textarea
+              name="message"
+              value={form.message}
+              onChange={handleChange}
+              required
+              maxLength={MAX.message}
+              rows={6}
+              className="form-input resize-y"
+              placeholder="Tell me about the role or project…"
+            />
+          </label>
+
+          <button className="btn-primary w-full sm:w-auto" type="submit" disabled={loading}>
+            {loading ? 'Sending…' : 'Send message'}
+            {!loading && <Send size={15} />}
+          </button>
+        </form>
       </div>
     </section>
   );

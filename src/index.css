@@ -247,3 +247,73 @@ body {
   background: #3a3a49;
   border-radius: 9999px;
 }
+
+/* ---- Shared styles for the About, Projects, Experience, Skills, Testimonials and Contact sections ---- */
+html {
+  scroll-padding-top: 5rem;
+}
+
+body {
+  color: #e4e4e7;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  /* Layout */
+  .page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-10;
+  }
+
+  .section {
+    @apply py-20 sm:py-28 border-t border-white/[0.06];
+  }
+
+  /* Type */
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.18em] text-zinc-500;
+  }
+
+  .h2 {
+    @apply mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-white;
+  }
+
+  .lead {
+    @apply mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-zinc-400;
+  }
+
+  /* Surfaces */
+  .card {
+    @apply rounded-2xl border border-white/[0.08] bg-white/[0.02];
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-xs text-zinc-300;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.04] active:scale-[0.98];
+  }
+
+  .link-quiet {
+    @apply text-zinc-400 underline-offset-4 transition-colors hover:text-white hover:underline;
+  }
+
+  .arrow-btn {
+    @apply flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] p-3 transition-colors hover:border-white/25 active:scale-95;
+  }
+
+  /* Forms */
+  .form-label {
+    @apply text-sm font-medium text-zinc-300;
+  }
+
+  .form-input {
+    @apply mt-2 w-full rounded-lg border border-white/[0.08] bg-zinc-900/60 px-4 py-3 text-[15px] text-white placeholder:text-zinc-600 transition-colors focus:border-white/30 focus:outline-none;
+  }
+}
+

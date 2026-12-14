@@ -1,35 +1,18 @@
 export const navLinks = [
-  {
-    id: 1,
-    name: "Home",
-    href: "#home",
-  },
-  {
-    id: 2,
-    name: "About",
-    href: "#about",
-  },
-  {
-    id: 3,
-    name: "Projects",
-    href: "#projects",
-  },
-  {
-    id: 4,
-    name: "Experience",
-    href: "#work",
-  },
-  {
-    id: 5,
-    name: "Contact",
-    href: "#contact",
-  },
-  {
-    id: 6,
-    name: "Resume",
-    href: "/Tushankar_Saha_Resume.pdf",
-    external: true, // optional: flag for handling target=_blank
-  },
+  { id: 1, name: "Home", href: "#home" },
+  { id: 2, name: "About", href: "#about" },
+  { id: 3, name: "Projects", href: "#projects" },
+  { id: 4, name: "Experience", href: "#experience" },
+  { id: 5, name: "Contact", href: "#contact" },
+  { id: 6, name: "Resume", href: "/Tushankar_Saha_Resume.pdf", external: true },
+];
+
+export const RESUME_URL = "/Tushankar_Saha_Resume.pdf";
+
+export const socialLinks = [
+  { name: "GitHub", href: "https://github.com/Tushankar" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/tushankar-saha-5674a3254" },
+  { name: "Email", href: "mailto:sahatushankar234@gmail.com" },
 ];
 
 export const clientReviews = [
@@ -124,7 +107,6 @@ export const myProjects = [
     logoStyle: {
       boxShadow: "0px 0px 60px 0px #447BBE4D",
     },
-    spotlight: "/assets/spotlight2.png",
     screens: eujobsScreens,
   },
   {
@@ -151,7 +133,6 @@ export const myProjects = [
     logoStyle: {
       boxShadow: "0px 0px 60px 0px #2FB98A4D",
     },
-    spotlight: "/assets/spotlight4.png",
     screens: paisaScreens,
   },
   {
@@ -182,7 +163,6 @@ export const myProjects = [
     logoStyle: {
       boxShadow: "0px 0px 60px 0px #4F46E54D",
     },
-    spotlight: "/assets/spotlight5.png",
     screens: karobarScreens,
   },
   {
@@ -207,7 +187,6 @@ export const myProjects = [
       backgroundColor: "#FFFFFF",
       boxShadow: "0px 0px 60px 0px #14B8A64D",
     },
-    spotlight: "/assets/spotlight3.png",
     screens: [
       { src: "/assets/projects/alrasheed/0.webp", caption: "Public website home" },
       { src: "/assets/projects/alrasheed/900.webp", caption: "About the academy & parent reviews" },
@@ -217,25 +196,51 @@ export const myProjects = [
   },
 ];
 
-// Either an image `path` or a react-icons `icon` key (see Tech.jsx) with its brand `color`.
-export const technologies = [
-  { name: "React.js", path: "/assets/react.svg" },
-  { name: "Next.js", icon: "nextjs", color: "#FFFFFF" },
-  { name: "React Native", icon: "reactnative", color: "#61DAFB" },
-  { name: "Expo", icon: "expo", color: "#FFFFFF" },
-  { name: "TypeScript", icon: "typescript", color: "#3178C6" },
-  { name: "JavaScript", path: "/assets/js.png" },
-  { name: "Tailwind CSS", path: "/assets/tailwindcss.png" },
-  { name: "Node.js", path: "/assets/nodel.svg" },
-  { name: "Express.js", path: "/assets/express.svg" },
-  { name: "MongoDB", path: "/assets/framer.svg" }, // file holds the MongoDB logo
-  { name: "SQL", path: "/assets/sql.svg" },
-  { name: "Firebase", icon: "firebase", color: "#FFCA28" },
-  { name: "Java", path: "/assets/java.png" },
-  { name: "Spring Boot", path: "/assets/figma.svg" }, // file holds the Spring logo
-  { name: "Three.js", path: "/assets/threejs.png", invert: true },
-  { name: "shadcn/ui", path: "/assets/shadcn.png" },
-  { name: "GitHub", path: "/assets/github.svg" },
+export const experience = [
+  {
+    role: "Full Stack Developer",
+    company: "Kyptronix LLP",
+    companyUrl: "https://kyptronix.us/",
+    period: "Sep 2025 — Present",
+    location: "Kolkata · Full-time",
+    points: [
+      "Build React / Next.js frontends and React Native apps for international clients, from design hand-off to release.",
+      "Design REST APIs with Node.js and Express and model the data in MongoDB.",
+      "Built EU Jobs, an AI job-matching platform for the EU and the UK, with OpenAI match scoring and Stripe subscriptions.",
+      "Ship payments, auth and admin tooling: Stripe checkout and webhooks, JWT sessions, role-based dashboards, TOTP MFA and audit logs.",
+      "Deploy and run services on Linux VPS with nginx and PM2, with CI checks on every push.",
+    ],
+    note: "MVP of the Month, January 2026",
+  },
+  {
+    role: "Development Intern",
+    company: "Kyptronix LLP",
+    companyUrl: "https://kyptronix.us/",
+    period: "Jun 2025 — Aug 2025",
+    location: "Kolkata",
+    points: [
+      "Shipped MERN-stack features and fixes on live client projects in an Agile team with daily stand-ups and code reviews.",
+      "Converted the internship into a full-time role.",
+    ],
+  },
+  {
+    role: "B.Tech, Computer Science & Engineering",
+    company: "University of Engineering & Management, Kolkata",
+    period: "2022 — 2026",
+    location: "CGPA 9.15",
+    points: [
+      "Coursework in data structures & algorithms, OOP with Java, DBMS, operating systems and system design.",
+    ],
+  },
+];
+
+export const skillGroups = [
+  { title: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Redux Toolkit", "Tailwind CSS", "shadcn/ui"] },
+  { title: "Mobile", items: ["React Native", "Expo", "Zustand", "TanStack Query", "Firebase", "PWA"] },
+  { title: "Backend", items: ["Node.js", "Express", "Spring Boot", "Laravel", "REST APIs", "JWT & RBAC"] },
+  { title: "Databases", items: ["PostgreSQL", "MongoDB", "MySQL"] },
+  { title: "AI & Payments", items: ["OpenAI API", "Groq", "Embeddings", "Stripe", "Razorpay", "PayPal"] },
+  { title: "Cloud & DevOps", items: ["AWS (EC2, S3, CloudFront)", "Vercel", "Linux VPS", "nginx", "PM2", "Git & CI/CD"] },
 ];
 
 export const calculateSizes = (isSmall, isMobile, isTablet) => {
@@ -272,36 +277,3 @@ export const calculateSizes = (isSmall, isMobile, isTablet) => {
       : [-13, -13, -10],
   };
 };
-
-export const workExperiences = [
-  {
-    id: 1,
-    name: "Kyptronix LLP",
-    pos: "Full Stack Developer",
-    duration: "Sep 2025 - Present",
-    title:
-      "Building production web platforms and cross-platform mobile apps for international clients. I own features end to end — React / Next.js frontends, React Native apps, Node.js + Express APIs, MongoDB schemas, payments and deployment — on client products such as the EU Jobs AI hiring platform.",
-    icon: "/assets/kyptronix.svg",
-    animation: "victory",
-  },
-  {
-    id: 2,
-    name: "Kyptronix LLP",
-    pos: "Development Intern",
-    duration: "Jun 2025 - Aug 2025",
-    title:
-      "Joined live client projects from day one, working in an Agile team with daily stand-ups, code reviews and SOP-driven delivery. Shipped MERN-stack features and bug fixes, and converted the internship into a full-time role.",
-    icon: "/assets/kyptronix.svg",
-    animation: "clapping",
-  },
-  {
-    id: 3,
-    name: "University of Engineering & Management, Kolkata",
-    pos: "B.Tech, Computer Science & Engineering",
-    duration: "2022 - 2026",
-    title:
-      "B.Tech in Computer Science with a 9.15 CGPA. Built a strong foundation in data structures, OOP with Java, DBMS and system design, alongside projects in machine learning, sign-language detection and generative AI.",
-    icon: "/assets/java.png",
-    animation: "salute",
-  },
-];

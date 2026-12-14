@@ -8,10 +8,7 @@ import Clients from "./sections/Clients";
 import Contact from "./sections/Contact";
 import Footer from "./sections/Footer";
 import Experience from "./sections/Experience";
-import Employment from "./sections/Employment";
-import Tech from "./sections/Tech";
-
-
+import Skills from "./sections/Skills";
 
 import FloatingAIChat from "./components/FloatingAIChat";
 
@@ -35,22 +32,21 @@ const ScrollToHash = () => {
 };
 
 const Home = () => (
-  <main className="max-w-7xl mx-auto">
+  <>
     <Navbar />
-    <Hero />
-    <About />
-    <Projects />
-    <Clients />
-    <Experience />
-    <Employment />
-    <div className="mb-0">
-      <Tech />
-    </div>
-    <div className="mt-0">
+    <main>
+      <div className="max-w-7xl mx-auto">
+        <Hero />
+      </div>
+      <About />
+      <Projects />
+      <Experience />
+      <Skills />
+      <Clients />
       <Contact />
-    </div>
+    </main>
     <Footer />
-  </main>
+  </>
 );
 
 const App = () => {
