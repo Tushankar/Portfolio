@@ -16,6 +16,8 @@ const hostOf = (url) => {
     return "";
   }
 };
+// Top padding of a chapter, so a jump lands on its content rather than its spacing.
+const chapterPad = (el) => parseFloat(getComputedStyle(el).paddingTop) || 0;
 const slug = (p) => `project-${p.shortName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 
 // A browser window that fills its card, playing a short screen recording of the product.
@@ -61,7 +63,7 @@ const Preview = ({ project }) => (
 const ProjectChapter = ({ project, index, onActive }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [60, -60]);
+  const y = useTransform(scrollYProgress, [0, 1], [28, -28]);
 
   useEffect(() => {
     const el = ref.current;
@@ -188,8 +190,10 @@ const Projects = () => {
   const goTo = (i) => {
     const el = document.getElementById(slug(myProjects[i]));
     if (!el) return;
-    if (window.__lenis) window.__lenis.scrollTo(el, { offset: -(navH + 53) + 56 });
-    else el.scrollIntoView({ behavior: "smooth", block: "start" });
+    // Land with the chapter's first line just under the project bar.
+    const y = el.getBoundingClientRect().top + window.scrollY + chapterPad(el) - (navH + 53) - 32;
+    if (window.__lenis) window.__lenis.scrollTo(y);
+    else window.scrollTo({ top: y, behavior: "smooth" });
   };
 
   return (
