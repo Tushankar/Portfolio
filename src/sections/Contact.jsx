@@ -162,7 +162,11 @@ const Contact = () => {
           </div>
         </div>
 
-        <form ref={formRef} onSubmit={handleSubmit} className="card space-y-5 p-6 sm:p-8 lg:col-span-7">
+        <form
+          ref={formRef}
+          onSubmit={handleSubmit}
+          className="space-y-5 rounded-2xl bg-[url('/assets/terminal.webp')] bg-[length:100%_100%] bg-no-repeat px-6 pb-8 pt-14 sm:px-10 sm:pb-10 sm:pt-16 lg:col-span-7"
+        >
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="block">
               <span className="form-label">Name</span>
