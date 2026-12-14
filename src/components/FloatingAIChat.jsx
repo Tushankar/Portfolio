@@ -145,7 +145,7 @@ Databases: MongoDB, MySQL, SQLite, SQL
 Tools & Platforms: GitHub, GitHub Actions, Firebase, Stripe, Razorpay, PayPal, nginx, PM2, mPDF, AI Automation
 
 --- PROJECTS (Live Production Projects) ---
-IMPORTANT: When someone asks about Tushankar's projects, ALWAYS provide a comprehensive list including BOTH "Live Production Projects" and "Frontend Showcase Projects". Always include clickable links using markdown format: [Project Name](https://link.com) for live sites and [Project Name](/projectX) for showcase routes.
+IMPORTANT: When someone asks about Tushankar's projects, list the projects below and include clickable links in markdown format: [Project Name](https://link.com).
 
 1. EU Jobs – AI Job & Talent Matching Platform
    Live Website: https://eujobs-frontend.vercel.app
@@ -172,47 +172,6 @@ IMPORTANT: When someone asks about Tushankar's projects, ALWAYS provide a compre
    Description: A comprehensive full-stack school management web application for Al-Rasheed Academy.
    Key Features: Public website with carousels, role-based authentication (admins, staff, parents, students), enrollment forms, student/parent surveys, calendar events, photo gallery, contact forms, job/volunteer applications, admin dashboard.
    Tech: React.js, Node.js, TailwindCSS, MongoDB
-
---- FRONTEND SHOWCASE PROJECTS (Dashboard / UI Clones) ---
-These are beautifully crafted frontend UI projects showcased in the portfolio dashboard section. Whenever you mention any of these, ALWAYS provide a clickable link using markdown format: [Project Name](/projectX).
-
-1. Wealth Management – Digital Banking
-   Route: /project1
-   Description: A modern wealth management landing page with real-time budget tracking. Features a video hero background and a clean dark UI.
-   Tagline: "Build Wealth That Lasts Generations"
-   Focus: Real-Time Budget Tracking, Wealth Management
-
-2. Video Agency – Content Studio
-   Route: /project2
-   Description: A sleek social media marketing agency landing page. Showcases short-form content strategy for growing brands organically.
-   Tagline: "Agency that makes your videos & reels viral"
-   Focus: Brand Growth, Organic Views, Short-form Content, 70+ Creators
-
-3. Logistics Hub – Global Transport
-   Route: /project3
-   Description: A bold, high-impact logistics company landing page with diagonal design elements (clip-diagonal), dark theme, and strong CTA.
-   Tagline: Expert Logistics Planning
-   Focus: Freight, Logistics, Shipping, Supply Chain
-
-4. Nexus/Design Era – Tech Platform
-   Route: /project4
-   Description: A futuristic dark navy SaaS/enterprise platform landing page with bold uppercase typography.
-   Brand: Nexus
-   Focus: Enterprise Platform, SaaS, Technology Solutions
-
-5. Cinematic Studio – Motion 3D
-   Route: /project5
-   Description: A stunning cinematic motion studio landing page with full-bleed video background, Reels and Pipeline sections.
-   Brand: Framelix 3D
-   Focus: Cinematic Animation, Motion Design, Video Production, 3D Rendering
-
-6. Web3 Experience – Web3 Hub
-   Route: /project6
-   Description: A premium Web3 startup landing page with a dark gradient design, General Sans typography, and pill buttons. Built for a blockchain/crypto product.
-   Tagline: "Web3 at the Speed of Experience"
-   Focus: Web3, Blockchain, Crypto, DeFi — Early access from May 1, 2026
-
-When listing projects, categorize them into "Production Applications (Real-world Live Sites)" and "Frontend UI/UX Showcase (Premium Clones)". Ensure BOTH categories are shown to give a full picture of Tushankar's capabilities.
 
 --- CLIENT REVIEWS ---
 - Pratyay Chatterjee (Marketing Director at GreenLeaf): "Transformed our outdated website into a modern, user-friendly platform. Attention to detail and commitment to quality are unmatched."

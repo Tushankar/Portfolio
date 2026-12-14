@@ -119,7 +119,7 @@ export const myProjects = [
     tags: ["React 19", "Vite", "Redux Toolkit", "Node.js", "Express 5", "MongoDB", "OpenAI", "Stripe"],
     href: "https://eujobs-frontend.vercel.app",
     texture: "/textures/project/eujobs.mp4",
-    logo: "/assets/projects/eujobs/logo.svg",
+    logo: "/assets/projects/eujobs/logo-dark.svg",
     logoWide: true,
     logoStyle: {
       boxShadow: "0px 0px 60px 0px #447BBE4D",

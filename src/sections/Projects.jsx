@@ -138,51 +138,24 @@ const Projects = () => {
             />
           </div>
 
-          <div className="flex items-center gap-4 flex-wrap">
-            {/* Wordmarks sit on a clean white card; app icons show as icons */}
-            <div
-              className={`flex items-center justify-center h-14 rounded-xl overflow-hidden ring-1 ring-white/15 ${
-                currentProject.logoWide ? "px-5 bg-white" : "w-14"
-              }`}
-              style={{
-                backgroundColor: currentProject.logoWide
-                  ? undefined
-                  : currentProject.logoStyle?.backgroundColor,
-                boxShadow: currentProject.logoStyle?.boxShadow,
-              }}
-            >
-              <img
-                className={
-                  currentProject.logoWide
-                    ? "h-7 w-auto max-w-[9rem] object-contain"
-                    : currentProject.logoStyle?.backgroundColor
-                    ? "h-full w-full object-contain p-1.5"
-                    : "h-full w-full object-cover"
-                }
-                src={currentProject.logo}
-                alt={`${currentProject.shortName} logo`}
-              />
-            </div>
-
-            <div className="flex flex-wrap gap-2 relative">
-              <span
-                className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium border ${
-                  isLive
-                    ? "border-green-500/30 bg-green-500/10 text-green-400"
-                    : "border-amber-500/30 bg-amber-500/10 text-amber-300"
-                }`}
-              >
-                <span
-                  className={`w-1.5 h-1.5 rounded-full ${
-                    isLive ? "bg-green-400" : "bg-amber-300 animate-pulse"
-                  }`}
-                />
+          <div className="relative flex flex-col gap-5">
+            {/* Logos sit directly on the panel — no tile behind them */}
+            <img
+              className={
+                currentProject.logoWide
+                  ? "h-9 w-auto max-w-[11rem] object-contain self-start"
+                  : "h-14 w-14 object-contain rounded-xl"
+              }
+              src={currentProject.logo}
+              alt={`${currentProject.shortName} logo`}
+            />
+            <p className="text-xs uppercase tracking-[0.16em] text-white-500">
+              {currentProject.category}
+              <span className="mx-2 opacity-40">/</span>
+              <span className={isLive ? "text-white-700" : "text-white-500"}>
                 {currentProject.status}
               </span>
-              <span className="rounded-full px-3 py-1 text-xs font-medium border border-white/10 bg-white/5 text-white-700">
-                {currentProject.category}
-              </span>
-            </div>
+            </p>
           </div>
 
           <div className="flex flex-col gap-4 text-white-600 my-2 relative">
